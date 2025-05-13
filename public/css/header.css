@@ -77,3 +77,18 @@ nav>ul>li>a {
 .menu a:hover {
   background-color: red;
 }
+
+a.login{
+  text-decoration: none;
+  color:black;
+  border: 1px #c8c4c3 solid;
+  padding : 1vw;
+  border-radius: 7%;
+  background-color: white;
+
+}
+
+a.login:hover{
+  background-color: #E7721E;
+  transition: 1s;
+}

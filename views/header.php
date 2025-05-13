@@ -14,7 +14,7 @@
        
         <?php if (isset($_SESSION['user'])): ?>
             <li class="has-menu">
-                <a>Bonjour <?=$_SESSION['user']['nom'] ?></a>
+                <a>Bonjour <?=$_SESSION['user']['nom']." ". $_SESSION['user']['prenom']?> </a>
                     <ul class="menu">
                         <li><a href="my_booking.php">Réservations</a></li>
                         <li><a href="./log_out_controller.php">Déconnexion</a></li>
