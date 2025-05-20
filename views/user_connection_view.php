@@ -27,7 +27,7 @@
         <a href="/horizon/views/user_register_view.php">Vous n'avez pas de compte ?</a>
             <?php if (!empty($error)): ?>
                 <div class="error"><?= $error ?></div>
-        <?php endif ; ?>
+            <?php endif ; ?>
     <?php endif ; ?>    
     </form>
         </div>

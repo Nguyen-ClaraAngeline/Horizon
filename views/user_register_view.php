@@ -33,7 +33,7 @@
                 <input type="password" name="confirmpwd" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?&quot:{}|&lt;&gt;])" title="Le mot de passe doit contenir au moins une majuscule, un caractère spécial et avoir 8 caractères minimum" minlength="10" placeholder="Confirmez votre mot de passe"/>
                 <input class="submit" type="submit" value="M'inscrire" name="Inscription">
 
-                <?php if (!empty($error)): ?>
+                <?php if ($error): ?>
                     <div class="error"><?= $error ?></div>
                 <?php endif; ?>
             </form>

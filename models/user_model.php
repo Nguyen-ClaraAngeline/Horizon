@@ -2,21 +2,27 @@
 
 require_once __DIR__ . "/connection_db_model.php";
 
+
 //Add user into db
-function createUser($prenom, $nom, $email, $password)
+function createUser($prenom, $nom, $email, $password, $token)
 {
     global $db;
 
-    $sql = "INSERT INTO users (prenom, nom, email, password)
-    VALUES (:prenom, :nom, :email, :password);";
+    $sql = "INSERT INTO users (prenom, nom, email, password,token, confirm)
+    VALUES (:prenom, :nom, :email, :password, :token, :confirm);";
 
     $query = $db->prepare($sql);
     return $query->execute(array(
         ':prenom' => $prenom,
         ':nom' => $nom,
         ':email' => $email,
-        ':password' => password_hash($password, PASSWORD_DEFAULT)
+        ':password' => password_hash($password, PASSWORD_DEFAULT),
+        ':token' => $token,
+        ':confirm' => 0,
+
     ));
+
+
 };
 
 
@@ -35,10 +41,28 @@ function checkUser($email, $password) {
 
     $user = $query->fetch(PDO::FETCH_ASSOC);
 
-    
-    if ($user && password_verify($password, $user['password'])) {
-        return $user; 
-    }else {
-        return false; 
+    //    
+
+
+    if (!$user) {
+        $error = "L'email ou le mot de passe est incorrect";
+        return $error ;
     }
+
+    if (!password_verify($password, $user['password'])) {
+        $error = "L'email ou le mot de passe est incorrect";
+        return $error ;
+    }
+
+    if ($user['confirm'] == 0) {
+        $error = "L'email ou le mot de passe est incorrect";
+        return $error ;
+    }
+
+    return $user;
+
 }
+
+
+
+?>
