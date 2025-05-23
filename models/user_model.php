@@ -8,20 +8,27 @@ function createUser($prenom, $nom, $email, $password, $token)
 {
     global $db;
 
-    $sql = "INSERT INTO users (prenom, nom, email, password,token, confirm)
-    VALUES (:prenom, :nom, :email, :password, :token, :confirm);";
+    $sql = "INSERT INTO users (id, prenom, nom, email, password,token, confirm)
+    VALUES (:id, :prenom, :nom, :email, :password, :token, :confirm);";
+
+    
 
     $query = $db->prepare($sql);
-    return $query->execute(array(
+    try {
+        $query->execute(params: array(
+        ':id' => NULL,
         ':prenom' => $prenom,
         ':nom' => $nom,
         ':email' => $email,
         ':password' => password_hash($password, PASSWORD_DEFAULT),
         ':token' => $token,
         ':confirm' => 0,
-
     ));
+    } catch (\Throwable $th) {
+        return false;
+    }
 
+return true;
 
 };
 

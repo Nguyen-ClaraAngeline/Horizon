@@ -20,29 +20,25 @@ $confirmpwd = $_POST['confirmpwd'];
 
 if ($password !== $confirmpwd) {
     $error = 'Les mots de passe ne correspondent pas';
-    require_once __DIR__ . '/../views/user_register_view.php'; 
+    header ('Location: http://localhost/horizon/views/user_register_view.php?error=1'); 
 } else {
+   
+    try{
+    $done = createUser($prenom, $nom, $email, $password,$token);    
     
-    $done = createUser($prenom, $nom, $email, $password,$token);
     
-    
-
-    $to   = $email;
-    $from = $horizonMail;
-    $from_name = 'Horizon';
-    $subject = 'Email de confirmation de compte';
-    $msg = 'http://localhost/horizon/models/verif.php?id='.$email.'&token='.$token;
-    $body = "Cliquez sur le lien ci-dessous pour confirmer votre adresse";
-
-    sendConfirmMail($to, $from, $from_name, $subject, $body, $horizonMail, $passwordMail);
     
 
-    if ($done) {
-        $success = 'Inscription réussie ! Veuillez confimer votre addresse email.';
-    } else {
-        $error = "Erreur lors de l\'inscription.";
+
+    sendConfirmMail($to, $from, $from_name, $subject, $body, $horizonMail, $passwordMail); 
+    
+    header('Location: http://localhost/horizon/views/user_register_view.php?success=1');
+    }catch(Exception $e){
+        echo $e;
     }
-    require_once __DIR__ . '/../views/user_connection_view.php';
+
+    
+
 };
 
 
