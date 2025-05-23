@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
+    <base href="/horizon/">
 </head>
 <body>
     <h1>Recherche d'hôtels</h1>
 
-    <!-- pathway may need to be modified accordingly -->
     <form action="controllers/hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
         <input list="hotel-list" name="keyword" placeholder="Mot-clé">
         <!-- showing a list of hotels for suggestions while user typing preferences -->
