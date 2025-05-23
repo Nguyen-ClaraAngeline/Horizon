@@ -123,3 +123,32 @@ CREATE TABLE flight (
 
 --     FOREIGN KEY (flight_id) REFERENCES flight(flight_id)
 -- )
+
+CREATE TABLE activity (
+    activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    activity_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    description TEXT,
+    capacity INT DEFAULT NULL,
+    start_time TIME DEFAULT NULL,
+    end_time TIME DEFAULT NULL,
+    open_days VARCHAR(50) DEFAULT NULL,         -- e.g. 'Mon,Tue,Wed,Thu,Fri'
+    is_reservable BOOLEAN NOT NULL,
+    activity_type ENUM('free', 'tour', 'attraction') NOT NULL,
+    price INT DEFAULT NULL,
+    availability BOOLEAN NOT NULL DEFAULT TRUE,
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
+);
+
+CREATE TABLE theme (
+    theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    theme_name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE activity_theme (
+    activity_id INT NOT NULL,
+    theme_id INT NOT NULL,
+    PRIMARY KEY (activity_id, theme_id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
+);
