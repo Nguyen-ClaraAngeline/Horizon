@@ -119,8 +119,8 @@ if (isset($_GET['error']) && isset($_GET['from']) && $_GET['from'] === 'controll
       </select>
     </label><br>
 
-    <label>Départ : <input type="datetime-local" name="flight_depart_time" value="<?= $flight_depart_time ?>" required></label><br>
-    <label>Arrivée : <input type="datetime-local" name="flight_arrive_time" value="<?= $flight_arrive_time ?>" required></label><br>
+    <label>Départ : <input type="datetime-local" name="flight_depart_time" max="9999-12-31T23:59" required></label><br>
+    <label>Arrivée : <input type="datetime-local" name="flight_arrive_time" max="9999-12-31T23:59" required></label><br>
     <label>Capacité : <input type="number" name="flight_capacity" value="<?= $flight_capacity ?>" min="1" max="300" required></label><br>
 
     <button type="submit">Envoyer l'offre</button>
@@ -197,8 +197,8 @@ if (isset($_GET['error']) && isset($_GET['from']) && $_GET['from'] === 'controll
 
     <label>Nom : <input type="text" name="activity_name" required></label><br>
     <label>Description : <br><textarea name="activity_description"></textarea></label><br>
-    <label>Début : <input type="datetime-local" name="activity_start_time" required></label><br>
-    <label>Fin : <input type="datetime-local" name="activity_end_time"></label><br>
+    <label>Début : <input type="datetime-local" name="activity_start_time" max="9999-12-31T23:59" required></label><br>
+    <label>Fin : <input type="datetime-local" name="activity_end_time" max="9999-12-31T23:59" required></label><br>
     <label>Prix : <input type="text" name="activity_price" required></label><br>
 
     <button type="submit">Envoyer l'offre</button>
