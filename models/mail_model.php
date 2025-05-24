@@ -3,12 +3,14 @@
 //These must be at the top of your script, not inside a function
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\SMTP;
 
 
-require 'phpmailer/src/Exception.php';
-require 'phpmailer/src/PHPMailer.php';
-require 'phpmailer/src/SMTP.php';
-require 'dev.php';
+require __DIR__.'/../phpmailer/src/Exception.php';
+require __DIR__.'/../phpmailer/src/PHPMailer.php';
+require __DIR__.'/../phpmailer/src/SMTP.php';
+
+
 function sendConfirmMail($myEmail, $myEmailPwd, $email, $token){
 //Create an instance; passing `true` enables exceptions
 $mail = new PHPMailer(true);

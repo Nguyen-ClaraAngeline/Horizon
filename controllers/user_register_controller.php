@@ -26,11 +26,9 @@ if ($password !== $confirmpwd) {
     try{
     $done = createUser($prenom, $nom, $email, $password,$token);    
     
-    
-    
 
 
-    sendConfirmMail($to, $from, $from_name, $subject, $body, $horizonMail, $passwordMail); 
+    sendConfirmMail($myEmail, $myEmailPwd, $email, $token); 
     
     header('Location: http://localhost/horizon/views/user_register_view.php?success=1');
     }catch(Exception $e){

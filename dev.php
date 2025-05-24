@@ -6,5 +6,5 @@ $db_password = "";
 
 
 // ID pour addresse email 
-$horizonMail = "horizon.esiea@gmail.com";
-$passwordMail = "Motdep@sse123";
+$myEmail = "horizonesiea@gmail.com";
+$myEmailPwd = "Uduvna@e8hfae9332";
