@@ -35,33 +35,36 @@ CREATE TABLE IF NOT EXISTS users(
 
 
 CREATE TABLE country (
-  country_id INT NOT NULL AUTO_INCREMENT,
-  country_iso_code VARCHAR(10) DEFAULT NULL,
-  country_name VARCHAR(200) DEFAULT NULL,
-  CONSTRAINT pk_country PRIMARY KEY (country_id)
+    country_id INT NOT NULL AUTO_INCREMENT,
+    country_iso_code VARCHAR(10) DEFAULT NULL,
+    country_name VARCHAR(200) DEFAULT NULL,
+    CONSTRAINT pk_country PRIMARY KEY (country_id)
 );
 
 CREATE TABLE city (
-    city_id INT PRIMARY KEY,
+    city_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     city_name VARCHAR(255) NOT NULL,
     country_id INT NOT NULL,
     FOREIGN KEY (country_id) REFERENCES country(country_id)
 );
 
 CREATE TABLE flight_company (
-    flight_company_id INT PRIMARY KEY,
+    flight_company_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     flight_company_name VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE flight (
-    flight_id INT PRIMARY KEY,
+    flight_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
     city_depart_id INT NOT NULL,
     city_arrive_id INT NOT NULL,
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
-    flight_capacity INT
+    flight_capacity INT,
+    FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
+    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id),
+    FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
 );
 
 -- change name hotel_category -> hotel_rating
@@ -109,7 +112,7 @@ CREATE TABLE roombook(
 
 
 CREATE TABLE activities (
-    activity_id INT PRIMARY KEY,
+    activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_name VARCHAR(255) NOT NULL,
     city_id INT NOT NULL,
     activity_availability BOOLEAN NOT NULL,
