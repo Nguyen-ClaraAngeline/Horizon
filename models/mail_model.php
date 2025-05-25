@@ -9,9 +9,11 @@ use PHPMailer\PHPMailer\SMTP;
 require __DIR__.'/../phpmailer/src/Exception.php';
 require __DIR__.'/../phpmailer/src/PHPMailer.php';
 require __DIR__.'/../phpmailer/src/SMTP.php';
+require __DIR__.'/../dev.php';
+$token = 100;
+$email = "p8a3sotpk6@jkotypc.com";
 
-
-function sendConfirmMail($myEmail, $myEmailPwd, $email, $token){
+function sendConfirmMail( $email, $token){
 //Create an instance; passing `true` enables exceptions
 $mail = new PHPMailer(true);
 
@@ -21,13 +23,14 @@ try {
     $mail->isSMTP();                                            //Send using SMTP
     $mail->Host = 'smtp.gmail.com';                     //Set the SMTP server to send through
     $mail->SMTPAuth = true;                                   //Enable SMTP authentication
-    $mail->Username = $myEmail;                     //SMTP username
-    $mail->Password = $myEmailPwd;                               //SMTP password
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;            //Enable implicit TLS encryption
-    $mail->Port = 465;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+    $mail->Username = "horizonesiea@gmail.com";                     //SMTP username
+    $mail->Password = "njciqshjxwmmxyir";                               //SMTP password
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;            //Enable implicit TLS encryption
+    $mail->Port = 587;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
 
     //Recipients
-    $mail->setFrom($myEmail, 'Horizon');
+    $mail->setFrom("horizonesiea@gmail.com", 'Horizon');
+    $mail->addAddress("p8a3sotpk6@jkotypc.com");
 
     //Attachments
    // $mail->addAttachment('/var/tmp/file.tar.gz');         //Add attachments
@@ -38,6 +41,8 @@ try {
     $mail->Subject = 'Bienvenue chez Horizon !';
     $mail->Body = '<a href="http://localhost/horizon/controller/mail_confirm_controller.php?email='.$email.'&token='.$token.'">Cliquez ici pour confirmer votre compte</a>';
 
+    $mail->Debugoutput = 'html';
+    
     $mail->send();
     
     echo 'Message has been sent';
@@ -45,5 +50,8 @@ try {
     echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
 }
 }
+
+sendConfirmMail($myEmail, $myEmailPwd, $email, $token);
+
 
 ?>
