@@ -17,6 +17,11 @@ header {
   background-repeat: no-repeat;
 }
 
+.logo > a {
+  width: max-content;
+  height: max-content;
+}
+
 
 nav {
   width: 85vw;
