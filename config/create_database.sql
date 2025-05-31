@@ -114,7 +114,13 @@ CREATE TABLE booking (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
-
+CREATE TABLE flightbook (
+    flightbook_id INT AUTO_INCREMENT PRIMARY KEY,
+    booking_id INT NOT NULL,
+    flight_id INT NOT NULL,
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id),
+    FOREIGN KEY (flight_id) REFERENCES flight(flight_id)
+);
 
 CREATE TABLE roombook(
     roombook_id INT AUTO_INCREMENT PRIMARY KEY,

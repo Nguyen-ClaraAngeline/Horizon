@@ -47,9 +47,8 @@
     </style>
 </head>
 <body>
-
+<?php require_once __DIR__ . '/header.php'; ?>
 <h1>Mes Réservations</h1>
-<a href="../controllers/home_controller.php" class="home-button">← Retour à l'accueil</a>
 
 <?php if (!empty($bookings)): ?>
     <?php foreach ($bookings as $booking): ?>
@@ -69,5 +68,22 @@
     <p>Aucune réservation pour le moment.</p>
 <?php endif; ?>
 
+<h2>Mes Réservations de Vols</h2>
+
+<?php if (!empty($flightBookings)): ?>
+    <?php foreach ($flightBookings as $flight): ?>
+        <div class="booking">
+            <p><strong>Départ :</strong> <?= htmlspecialchars($flight['depart_airport']) ?> à <?= htmlspecialchars($flight['flight_depart_time']) ?></p>
+            <p><strong>Arrivée :</strong> <?= htmlspecialchars($flight['arrive_airport']) ?> à <?= htmlspecialchars($flight['flight_arrive_time']) ?></p>
+            <p><strong>Compagnie :</strong> <?= htmlspecialchars($flight['flight_company_id']) ?></p>
+            <p><strong>Prix :</strong> <?= htmlspecialchars($flight['flight_price']) ?> €</p>
+        </div>
+    <?php endforeach; ?>
+<?php else: ?>
+    <p>Aucun vol réservé.</p>
+<?php endif; ?>
+
+
+<?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>
