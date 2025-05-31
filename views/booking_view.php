@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Mes Réservations</title>
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -65,10 +67,8 @@
         </div>
     <?php endforeach; ?>
 <?php else: ?>
-    <p>Aucune réservation pour le moment.</p>
+    <p>Aucune réservation hotel</p>
 <?php endif; ?>
-
-<h2>Mes Réservations de Vols</h2>
 
 <?php if (!empty($flightBookings)): ?>
     <?php foreach ($flightBookings as $flight): ?>
@@ -80,7 +80,7 @@
         </div>
     <?php endforeach; ?>
 <?php else: ?>
-    <p>Aucun vol réservé.</p>
+    <p>Aucune réservation vol</p>
 <?php endif; ?>
 
 
