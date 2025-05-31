@@ -1,11 +1,30 @@
 <?php
 require_once __DIR__ . '/connection_db.php';
+$userId = $_SESSION['user']['id'];
 
-function addFlightBooking($bookingId, array $flightIds) {
+function addFlightBooking($bookingId, $userId, array $flights) {
     global $db;
-    $stmt = $db->prepare("INSERT INTO flightbook (flight_id, booking_id) VALUES (?, ?)");
-    foreach ($flightIds as $flightId) {
-        $stmt->execute([$flightId, $bookingId]);
+
+    $sql = "INSERT INTO flightbook 
+        (user_id, booking_id, flight_company, flight_depart_time, flight_arrive_time, city_depart, city_arrive, airport_depart, airport_arrive, flight_price, passengers)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+    $stmt = $db->prepare($sql);
+
+    foreach ($flights as $flight) {
+        $stmt->execute([
+            $userId,
+            $bookingId,
+            $flight['flight_company'],
+            $flight['flight_depart_time'],
+            $flight['flight_arrive_time'],
+            $flight['city_depart'],
+            $flight['city_arrive'],
+            $flight['airport_depart'],
+            $flight['airport_arrive'],
+            $flight['flight_price'],
+            $flight['passengers']
+        ]);
     }
 }
 
@@ -17,20 +36,7 @@ function deleteFlightBookings($bookingId) {
 
 function getFlightBookingsByUser($userId) {
     global $db;
-    $sql = "
-        SELECT b.booking_id, f.flight_id, f.flight_depart_time, f.flight_arrive_time, 
-               a1.airport_name AS depart_airport, a2.airport_name AS arrive_airport,
-               f.flight_price, fc.flight_company_name
-        FROM booking b
-        JOIN flightbook fb ON b.booking_id = fb.booking_id
-        JOIN flight f ON fb.flight_id = f.flight_id
-        JOIN airport a1 ON f.airport_depart_id = a1.airport_id
-        JOIN airport a2 ON f.airport_arrive_id = a2.airport_id
-        JOIN flight_company fc ON f.flight_company_id = fc.flight_company_id
-        WHERE b.user_id = ?
-        ORDER BY f.flight_depart_time
-    ";
-    $stmt = $db->prepare($sql);
+    $stmt = $db->prepare("SELECT * FROM flightbook WHERE user_id = ? ORDER BY flight_depart_time");
     $stmt->execute([$userId]);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }

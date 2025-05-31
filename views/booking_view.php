@@ -75,8 +75,9 @@
         <div class="booking">
             <p><strong>Départ :</strong> <?= htmlspecialchars($flight['depart_airport']) ?> à <?= htmlspecialchars($flight['flight_depart_time']) ?></p>
             <p><strong>Arrivée :</strong> <?= htmlspecialchars($flight['arrive_airport']) ?> à <?= htmlspecialchars($flight['flight_arrive_time']) ?></p>
-            <p><strong>Compagnie :</strong> <?= htmlspecialchars($flight['flight_company_id']) ?></p>
-            <p><strong>Prix :</strong> <?= htmlspecialchars($flight['flight_price']) ?> €</p>
+            <p><strong>Compagnie aérienne :</strong> <?= htmlspecialchars($flight['flight_company']) ?></p>
+            <p><strong>Prix par passager :</strong> <?= htmlspecialchars($flight['flight_price']) ?> €</p>
+            <p><strong>Passagers :</strong> <?= htmlspecialchars($flight['passengers']) ?></p>
         </div>
     <?php endforeach; ?>
 <?php else: ?>

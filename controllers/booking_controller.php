@@ -14,6 +14,7 @@ $userId = $_SESSION['user']['id'];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_booking_id'])) {
     $bookingId = $_POST['delete_booking_id'];
     deleteBooking($bookingId, $userId);
+    deleteFlightBookings($bookingId);
     header('Location: ../controllers/booking_controller.php');
     exit;
 }
@@ -31,16 +32,9 @@ if (isset($_POST['submit'])) {
     // Add hotel booking
     $bookingId = addBooking($userId, $checkin, $checkout, $guests, $nights, $amount, $roomIds, $roomQtys);
 
-    // Add flight booking(s) if any
-    $flightIds = $_POST['flight_id'] ?? [];
-
-    // Normalize to array if single flight ID is given
-    if (!is_array($flightIds)) {
-        $flightIds = [$flightIds];
-    }
-
-    if (!empty($flightIds)) {
-        addFlightBooking($bookingId, $flightIds);
+    // Handle flight data if submitted
+    if (isset($_POST['flights']) && is_array($_POST['flights'])) {
+        addFlightBooking($bookingId, $userId, $_POST['flights']);
     }
 
     header('Location: ../controllers/booking_controller.php');
@@ -49,5 +43,6 @@ if (isset($_POST['submit'])) {
 
 // Load bookings for display
 $bookings = getBookingsByUser($userId);
+$flightBookings = getFlightBookingsByUser($userId);
 
 require_once __DIR__ . '/../views/booking_view.php';

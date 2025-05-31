@@ -120,10 +120,19 @@ CREATE TABLE booking (
 
 CREATE TABLE flightbook (
     flightbook_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
     booking_id INT NOT NULL,
-    flight_id INT NOT NULL,
-    FOREIGN KEY (booking_id) REFERENCES booking(booking_id),
-    FOREIGN KEY (flight_id) REFERENCES flight(flight_id)
+    flight_company VARCHAR(255) NOT NULL,
+    flight_depart_time DATETIME NOT NULL,
+    flight_arrive_time DATETIME NOT NULL,
+    city_depart VARCHAR(255) NOT NULL,
+    city_arrive VARCHAR(255) NOT NULL,
+    airport_depart VARCHAR(255) NOT NULL,
+    airport_arrive VARCHAR(255) NOT NULL,
+    flight_price DECIMAL(10,2) NOT NULL,
+    passengers INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id) ON DELETE CASCADE
 );
 
 CREATE TABLE roombook(
