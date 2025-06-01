@@ -29,7 +29,7 @@
     <p><strong>Nombre de passagers :</strong> <?= $guests ?></p>
     <p><strong>Prix total :</strong> <?= number_format($totalPrice, 2) ?> €</p>
 
-    <form action="finalize_booking.php" method="POST">
+    <form action="booking_controller.php" method="POST">
         <input type="hidden" name="confirm" value="1">
         <button type="submit">Confirmer la réservation</button>
     </form>

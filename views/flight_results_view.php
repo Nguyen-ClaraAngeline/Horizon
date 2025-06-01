@@ -128,13 +128,8 @@
       </li>
     <?php } ?>
   </ul>
-<<<<<<< HEAD
   <?php } ?>
 <a href="../controllers/home_controller.php">Retour</a>
-
-=======
-<?php } ?>
->>>>>>> 3faae66bdc7c9952eb496026820ec16c728c2130
 
 <script>
   function openModal(id) {
