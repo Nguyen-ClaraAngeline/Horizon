@@ -25,7 +25,7 @@ VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
 CREATE TABLE country (
   country_id INT NOT NULL AUTO_INCREMENT,
   country_iso_code VARCHAR(10) DEFAULT NULL,
-  country_name VARCHAR(200) DEFAULT NULL,
+  country_name VARCHAR(200) NOT NULL,
   CONSTRAINT pk_country PRIMARY KEY (country_id)
 );
 
@@ -39,30 +39,24 @@ CREATE TABLE city (
 
 CREATE TABLE flight_company (
     flight_company_id INT PRIMARY KEY,
-    flight_company_name VARCHAR(255) NOT NULL
+    flight_company_name VARCHAR(255) NOT NULL UNIQUE
 );
-CREATE TABLE airport (
-     airport_id INT PRIMARY KEY, 
-     airport_name VARCHAR(255) NOT NULL,
-     iata_code VARCHAR(10) DEFAULT NULL,
-     city_id INT NOT NULL,
-     FOREIGN KEY (city_id) REFERENCES city(city_id)
- );
 
 CREATE TABLE timezone (
-    timezone_id INT PRIMARY KEY,
-    timezone_name VARCHAR(50) NOT NULL UNIQUE -- 'Europe/Paris', 'America/New_York'
+    timezone_id INT PRIMARY KEY AUTO_INCREMENT,
+    iata_code VARCHAR(3) NOT NULL UNIQUE,
+    timezone_name VARCHAR(50) NOT NULL -- 'Europe/Paris', 'America/New_York'
 );
 
---CREATE TABLE airport (
---    airport_id INT AUTO_INCREMENT PRIMARY KEY,
---    airport_name VARCHAR(255) NOT NULL,
---    city_id INT NOT NULL,
---    iata_code CHAR(3) NOT NULL UNIQUE, 
---    timezone_id INT NOT NULL,
---    FOREIGN KEY (timezone_id) REFERENCES timezone(timezone_id),
---    FOREIGN KEY (city_id) REFERENCES city(city_id)
---);
+
+CREATE TABLE airport (
+    airport_id INT AUTO_INCREMENT PRIMARY KEY,
+    airport_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    iata_code CHAR(3) NOT NULL UNIQUE, 
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
+);
+
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
     flight_depart_time DATETIME NOT NULL,
@@ -72,14 +66,13 @@ CREATE TABLE flight (
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
     flight_capacity INT,
-    flight_price INT NOT NULL,
-    city_depart_id INT NOT NULL,
-    city_arrive_id INT NOT NULL,
+    flight_price INT,
+
     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
     FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id),
-    FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
-    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id)
+    FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
 );
+
 
 -- change name hotel_category -> hotel_rating
 -- hotel_price -> not sure if need to delete 
@@ -144,36 +137,21 @@ CREATE TABLE roombook(
 );
 
 
-CREATE TABLE activity_type (
-    activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
-    type_name VARCHAR(50) NOT NULL  -- 'Free', 'Tour', 'Attraction'
+CREATE TABLE activities (
+    activity_id INT PRIMARY KEY,
+    activity_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    theme_id INT NOT NULL,
+    activity_description VARCHAR(500),
+    activity_capacity INT,
+    start_time DATETIME,
+    end_time DATETIME, 
+    open_days SET('Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'),
+    is_reservable BOOLEAN DEFAULT FALSE,
+    activity_price INT,
 );
 
 CREATE TABLE theme (
-    theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    theme_id INT PRIMARY KEY,
     theme_name VARCHAR(255) NOT NULL
-);
-
-CREATE TABLE activity (
-    activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    activity_name VARCHAR(255) NOT NULL,
-    city_id INT NOT NULL,
-    description TEXT,
-    capacity INT DEFAULT NULL,
-    start_time TIME DEFAULT NULL,
-    end_time TIME DEFAULT NULL,
-    is_reservable BOOLEAN NOT NULL,
-    price INT DEFAULT NULL,
-    theme_id INT NOT NULL,
-    availability BOOLEAN NOT NULL DEFAULT TRUE,
-    FOREIGN KEY (city_id) REFERENCES city(city_id),
-    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
-);
-
-CREATE TABLE activity_theme (
-    activity_id INT NOT NULL,
-    theme_id INT NOT NULL,
-    PRIMARY KEY (activity_id, theme_id),
-    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
-    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );
