@@ -19,9 +19,6 @@ CREATE TABLE IF NOT EXISTS users(
     password VARCHAR(255) NOT NULL
 );
 
-INSERT INTO companies (company_name, siret, email_company, password_company)
-VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
-
 CREATE TABLE country (
   country_id INT NOT NULL AUTO_INCREMENT,
   country_iso_code VARCHAR(10) DEFAULT NULL,
@@ -38,8 +35,8 @@ CREATE TABLE city (
 
 
 CREATE TABLE flight_company (
-    flight_company_id INT PRIMARY KEY,
-    flight_company_name VARCHAR(255) NOT NULL UNIQUE
+    flight_company_id INT AUTO_INCREMENT PRIMARY KEY
+    flight_company_name VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE timezone (
@@ -57,8 +54,10 @@ CREATE TABLE airport (
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
+
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
+    flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
     airport_depart_id INT NOT NULL,
@@ -86,7 +85,9 @@ CREATE TABLE hotel (
     hotel_rating VARCHAR(255),
     hotel_description VARCHAR(500),
     hotel_price INT NOT NULL,
-    city_id INT NOT NULL
+    city_id INT NOT NULL,
+
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
 CREATE TABLE room (
@@ -137,18 +138,9 @@ CREATE TABLE roombook(
 );
 
 
-CREATE TABLE activities (
-    activity_id INT PRIMARY KEY,
-    activity_name VARCHAR(255) NOT NULL,
-    city_id INT NOT NULL,
-    theme_id INT NOT NULL,
-    activity_description VARCHAR(500),
-    activity_capacity INT,
-    start_time DATETIME,
-    end_time DATETIME, 
-    open_days SET('Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'),
-    is_reservable BOOLEAN DEFAULT FALSE,
-    activity_price INT,
+CREATE TABLE activity_type (
+    activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
+    type_name VARCHAR(50) NOT NULL  -- 'Free', 'Tour', 'Attraction'
 );
 
 CREATE TABLE theme (
