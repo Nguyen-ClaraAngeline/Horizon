@@ -23,9 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_booking_id']))
 if (isset($_POST['submit'])) {
     $checkin = $_POST['checkin_date'] ?? null;
     $checkout = $_POST['checkout_date'] ?? null;
-    $guests = $_POST['guests'] ?? 0;
+    $guests = (int)($_POST['guests'] ?? 0);
     $amount = $_SESSION['total_amount'] ?? 0;
-    $nights = $_POST['total_night'] ?? 1;
+    $nights = (int)($_POST['total_night'] ?? 1);
     $roomIds = $_POST['room_id'] ?? [];
     $roomQtys = $_POST['room_qty'] ?? [];
 
