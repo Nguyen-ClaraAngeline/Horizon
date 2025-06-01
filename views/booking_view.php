@@ -73,10 +73,13 @@
 <?php if (!empty($flightBookings)): ?>
     <?php foreach ($flightBookings as $flight): ?>
         <div class="booking">
-            <p><strong>Départ :</strong> <?= htmlspecialchars($flight['depart_airport']) ?> à <?= htmlspecialchars($flight['flight_depart_time']) ?></p>
-            <p><strong>Arrivée :</strong> <?= htmlspecialchars($flight['arrive_airport']) ?> à <?= htmlspecialchars($flight['flight_arrive_time']) ?></p>
-            <p><strong>Compagnie aérienne :</strong> <?= htmlspecialchars($flight['flight_company']) ?></p>
-            <p><strong>Prix par passager :</strong> <?= htmlspecialchars($flight['flight_price']) ?> €</p>
+            <p><strong>Compagnie :</strong> <?= htmlspecialchars($flight['flight_company']) ?></p>
+            <p><strong>De :</strong> <?= htmlspecialchars($flight['airport_depart']) ?></p>
+            <p><strong>À :</strong> <?= htmlspecialchars($flight['airport_arrive']) ?></p>
+            <p><strong>Départ :</strong> <?= htmlspecialchars($flight['local_depart_time']) ?></p>
+            <p><strong>Arrivée :</strong> <?= htmlspecialchars($flight['local_arrive_time']) ?></p>
+            <p><strong>Durée :</strong> <?= htmlspecialchars($flight['flight_duration']) ?></p>
+            <p><strong>Prix unitaire :</strong> <?= htmlspecialchars($flight['flight_price']) ?> €</p>
             <p><strong>Passagers :</strong> <?= htmlspecialchars($flight['passengers']) ?></p>
         </div>
     <?php endforeach; ?>
