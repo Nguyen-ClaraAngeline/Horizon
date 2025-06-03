@@ -44,6 +44,7 @@ foreach ($airports as $airport) {
 }
 
 
+
 // Génération de l'offre à l'étape "offers"
 if (isset($_GET['step']) && $_GET['step'] === 'offers') {
     $sejours = $_SESSION['current_destination']['sejours'];

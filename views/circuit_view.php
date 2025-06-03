@@ -148,6 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($step === 'offers') {
     }
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -290,9 +291,9 @@ function getTimelineSteps() {
     } else {
         // Sinon, on prend celles de la session PHP (pour le résumé)
         <?php if (isset($_SESSION['current_destination']['destinations_intermediaires'])): ?>
-        <?php foreach ($_SESSION['current_destination']['destinations_intermediaires'] as $d): ?>
-            intermediaires.push("<?= addslashes($d['ville']) ?>");
-        <?php endforeach; ?>
+            <?php foreach ($_SESSION['current_destination']['destinations_intermediaires'] as $d): ?>
+                intermediaires.push("<?= addslashes($d['ville']) ?>");
+            <?php endforeach; ?>
         <?php endif; ?>
     }
     // Timeline steps
@@ -412,6 +413,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+
 // Même logique pour le résumé : désactive les autres activités si "Aucune activité" est cochée
 document.addEventListener('DOMContentLoaded', function() {
     // Cible uniquement le résumé
@@ -519,6 +521,8 @@ function updateAirportField(cityInput, airportFieldName) {
     label.appendChild(field);
     container.appendChild(label);
 }
+
+
 
 // Récupère les data airport et city pour les mettre en tableau
 window.AIRPORTS_BY_CITY = <?= json_encode($airports_by_city) ?>;
