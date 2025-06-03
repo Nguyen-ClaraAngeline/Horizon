@@ -16,6 +16,7 @@ function createUser($prenom, $nom, $email, $password)
         ':nom' => $nom,
         ':email' => $email,
         ':password' => password_hash($password, PASSWORD_DEFAULT)
+
     ));
 };
 
@@ -41,4 +42,13 @@ function checkUser($email, $password) {
     }else {
         return false; 
     }
+}
+
+function createBookingForUser($userId)
+{
+    global $db;
+
+    $sql = "INSERT INTO booking (user_id) VALUES (:user_id)";
+    $query = $db->prepare($sql);
+    return $query->execute([':user_id' => $userId]);
 }

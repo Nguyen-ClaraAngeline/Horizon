@@ -27,7 +27,7 @@
             cursor: pointer;
         }
         .delete-button:hover { background-color: #c82333; }
-
+ 
         .message {
             padding: 10px;
             margin-bottom: 20px;
@@ -39,21 +39,30 @@
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
-
-<!-- HOTEL BOOKINGS -->
+ 
+<!-- hotel -->
+<?php if (isset($_SESSION['message'])): ?>
+    <div class="message success"><?= htmlspecialchars($_SESSION['message']) ?></div>
+    <?php unset($_SESSION['message']); ?>
+<?php endif; ?>
+ 
+<?php if (isset($_SESSION['error'])): ?>
+    <div class="message error"><?= htmlspecialchars($_SESSION['error']) ?></div>
+    <?php unset($_SESSION['error']); ?>
+<?php endif; ?>
+ 
 <h2>Réservations Hôtel</h2>
 <?php if (!empty($hotelBookings)): ?>
     <?php foreach ($hotelBookings as $booking): ?>
         <div class="booking">
+            
             <p><strong>Hôtel :</strong> <?= htmlspecialchars($booking['hotel_name']) ?></p>
-            <p><strong>Ville :</strong> <?= htmlspecialchars($booking['city_name']) ?></p>
             <p><strong>Chambre :</strong> <?= htmlspecialchars($booking['room_name']) ?></p>
-            <p><strong>Nombre de nuits :</strong> <?= (int)$booking['nights'] ?></p>
-            <p><strong>Nombre de guests :</strong> <?= (int)$booking['guests'] ?></p>
-            <p><strong>Prix par nuit :</strong> <?= (int)$booking['room_price'] ?> €</p>
-            <p><strong>Prix total :</strong> <?= ((int)$booking['room_price'] * (int)$booking['nights']) ?> €</p>
+            <p><strong>Ville :</strong> <?= htmlspecialchars($booking['city_name']) ?></p>
+            <p><strong>Prix :</strong> <?= htmlspecialchars($booking['totalPrice']) ?></p>
+            <p><strong>Nuits :</strong> <?= htmlspecialchars($booking['totalNights']) ?></p>
             <form method="post" onsubmit="return confirm('Supprimer cette réservation ?');">
-                <input type="hidden" name="delete_booking_id" value="<?= (int)$booking['booking_id'] ?>">
+                <input type="hidden" name="delete_booking_id" value="<?= (int) $booking['roombook_id'] ?>"> <!-- MODIFIE CA ET AJOUTE UNE SUPRESSION PAR BOOKED ELEMENTS -->
                 <button type="submit" class="delete-button">Supprimer</button>
             </form>
         </div>
@@ -61,19 +70,19 @@
 <?php else: ?>
     <p>Aucune réservation hôtel.</p>
 <?php endif; ?>
-
-
-<!-- FLIGHT BOOKINGS -->
-<h2>Réservations Vol</h2>
+<!-- Vol -->
+<h3>Réservations Hôtel</h3>
 <?php if (!empty($flightBookings)): ?>
     <?php foreach ($flightBookings as $booking): ?>
         <div class="booking">
             <p><strong>Vol :</strong> <?= htmlspecialchars($booking['flight_number']) ?></p>
             <p><strong>Compagnie :</strong> <?= htmlspecialchars($booking['flight_company_name']) ?></p>
-            <p><strong>Nombre de passagers :</strong> <?= (int)$booking['guests'] ?></p>
-            <!-- If you add passenger names list, show here -->
+            <p><strong>Aéroport de Départ :</strong> <?= htmlspecialchars($booking['airport_depart_name']) ?></p>
+            <p><strong>Aéroport de d'arrivée :</strong> <?= htmlspecialchars($booking['airport_arrive_name']) ?></p>
+            <p><strong>Départ Temps :</strong> <?= htmlspecialchars($booking['flight_depart_time']) ?></p>
+            <p><strong>Arrivée Temps :</strong> <?= htmlspecialchars($booking['flight_arrive_time']) ?></p>
             <form method="post" onsubmit="return confirm('Supprimer cette réservation ?');">
-                <input type="hidden" name="delete_booking_id" value="<?= (int)$booking['booking_id'] ?>">
+                <input type="hidden" name="delete_booking_id" value="<?= (int) $booking['flightbook_id'] ?>"> <!-- MODIFIE CA ET AJOUTE UNE SUPRESSION PAR BOOKED ELEMENTS -->
                 <button type="submit" class="delete-button">Supprimer</button>
             </form>
         </div>
@@ -81,8 +90,7 @@
 <?php else: ?>
     <p>Aucune réservation vol.</p>
 <?php endif; ?>
-
-
+ 
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

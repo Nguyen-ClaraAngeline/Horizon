@@ -10,14 +10,14 @@
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
 <h2>Votre Réservation</h2>
-
+ 
 <form name="roombook-info" action="../controllers/booking_controller.php" method="post">
-
+ 
     <p>Check-in: <?= $_SESSION['checkin_date'] ?? 'Non spécifié' ?></p>
     <p>Check-out: <?= $_SESSION['checkout_date'] ?? 'Non spécifié' ?></p>
     <p>Voyageurs: <?= $_SESSION['guests'] ?></p>
     <p>Nombre de nuit(s): <?= $_SESSION['total_night'] ?></p>
-
+ 
     <h3>Chambres sélectionnées :</h3>
     <ul>
     <?php
@@ -26,7 +26,7 @@
     $roomPrice = $_SESSION['room_price'] ?? [];
     $roomIds = $_SESSION['room_id'] ?? [];
     $totalNights = (int) ($_SESSION['total_night'] ?? 1);
-
+ 
     for ($i = 0; $i < count($roomNames); $i++) {
         $totalPrice = $roomQtys[$i] * $roomPrice[$i] * $totalNights;
     ?>
@@ -34,23 +34,18 @@
             <?= htmlspecialchars($roomNames[$i]) ?> — Quantité: <?= $roomQtys[$i] ?> — Prix total: <?= $totalPrice ?>€
         </li>
 
-        <input type="hidden" name="room_id[]" value="<?= $roomIds[$i] ?>">
-        <input type="hidden" name="room_name[]" value="<?= htmlspecialchars($roomNames[$i]) ?>">
-        <input type="hidden" name="room_qty[]" value="<?= $roomQtys[$i] ?>">
-        <input type="hidden" name="room_price[]" value="<?= $roomPrice[$i] ?>">
+    <input type="hidden" name="totalPrice" value="<?= $totalPrice ?>">
+    <input type="hidden" name="totalNights" value="<?= $totalNights ?>">
+    <input type="hidden" name="room_id[]" value="<?= $roomIds[$i] ?>">
     <?php } ?>
     </ul>
-
+ 
     <p><strong>Montant total à payer: <?= $_SESSION['total_amount'] ?> €</strong></p>
-
-    <input type="hidden" name="checkin_date" value="<?= $_SESSION['checkin_db'] ?? '' ?>">
-    <input type="hidden" name="checkout_date" value="<?= $_SESSION['checkout_db'] ?? '' ?>">
-    <input type="hidden" name="total_night" value="<?= $_SESSION['total_night'] ?? 1 ?>">
     <input type="hidden" name="guests" value="<?= $_SESSION['guests'] ?? 0 ?>">
-
+ 
     <button name="submit" type="submit">Ajouter au panier</button>
 </form>
-
+ 
 <a href="../controllers/home_controller.php">Retour</a>
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>

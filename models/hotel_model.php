@@ -24,10 +24,9 @@ function getRoombookingSubquery(){
     return " 
     SELECT roombook.room_id, COUNT(*) AS count
     FROM roombook
-    JOIN booking ON roombook.booking_id = booking.booking_id
     WHERE NOT (
-        roombook.checkout_date <= :checkinDate
-        OR roombook.checkin_date >= :checkoutDate
+        roombook.check_out_date <= :checkinDate
+        OR roombook.check_in_date >= :checkoutDate
     )
     GROUP BY roombook.room_id 
     ";
@@ -71,8 +70,8 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
                 JOIN booking ON roombook.booking_id = booking.booking_id
                 WHERE NOT (
                     -- condition pour détecter les chevauchements de réservation :
-                    roombook.checkout_date <= :checkin OR
-                    roombook.checkin_date >= :checkout
+                    roombook.check_out_date <= :checkin OR
+                    roombook.check_in_date >= :checkout
                 )
             )
         )
@@ -118,24 +117,31 @@ function getHotelById($id){
 function getAvailableRooms($hotel_id, $checkin, $checkout) {
     global $db;
     
-    $getbookingSubquery = getRoombookingSubquery();
+    $getbookingSubquery = "
+            SELECT roombook.room_id, COUNT(*) AS count
+            FROM roombook
+            WHERE NOT (
+                roombook.check_out_date <= :checkinDate
+                OR roombook.check_in_date >= :checkoutDate
+            )
+            GROUP BY roombook.room_id 
+        ";
+
 
     //récupérer les données de chambres disponibles pour un hôtel selectionné
-    $query = "
-        SELECT room.room_id, room.hotel_id, room.room_name, room.room_description, room.room_price, room.room_occupancy, room.total_room,
-            (room.total_room - IFNULL(booked.count, 0)) AS available_rooms
-            # -> envoie book.count if exists, sinon treat count as 0
-
+     $sql = "
+        SELECT room.room_id, room.hotel_id, room.room_name, room.room_description, 
+               room.room_price, room.room_occupancy, room.total_room,
+               (room.total_room - IFNULL(booked.count, 0)) AS available_rooms
         FROM room 
-        LEFT JOIN ( 
-            # sous-requête -> compte les bookings par chambre en gardant aussi les chambres sans booking
+        LEFT JOIN (
             $getbookingSubquery
         ) AS booked ON room.room_id = booked.room_id
         WHERE room.hotel_id = :hotelId
         HAVING available_rooms > 0
     ";
 
-    $query = $db->prepare($query);
+    $query = $db->prepare($sql);
     $query->bindParam(':hotelId', $hotel_id, PDO::PARAM_INT);
     $query->bindParam(':checkinDate', $checkin);
     $query->bindParam(':checkoutDate', $checkout);

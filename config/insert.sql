@@ -1286,6 +1286,11 @@ VALUES
 (5, 'SL3021', '2025-06-20 22:00:00', '2025-06-21 04:30:00', 4, 7, 22, TRUE, 150, 720),
 (6, 'SL3022', '2025-06-27 10:00:00', '2025-06-27 18:00:00', 7, 4, 22, TRUE, 150, 720);
 
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES 
+(1, 'ZT1001', '2025-06-10 08:00:00', '2025-06-10 13:30:00', 1, 5, 10, 15, 12, TRUE, 180, 550);
+
+
 INSERT INTO timezone (iata_code, timezone_name) VALUES 
 ('AUH', 'Asia/Dubai'),
 ('DXB', 'Asia/Dubai'),
