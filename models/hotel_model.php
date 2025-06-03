@@ -26,8 +26,8 @@ function getRoombookingSubquery(){
     FROM roombook
     JOIN booking ON roombook.booking_id = booking.booking_id
     WHERE NOT (
-    booking.checkout_date <= :checkinDate
-    OR booking.checkin_date >= :checkoutDate
+        roombook.checkout_date <= :checkinDate
+        OR roombook.checkin_date >= :checkoutDate
     )
     GROUP BY roombook.room_id 
     ";
@@ -71,8 +71,8 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
                 JOIN booking ON roombook.booking_id = booking.booking_id
                 WHERE NOT (
                     -- condition pour détecter les chevauchements de réservation :
-                    booking.checkout_date <= :checkin OR
-                    booking.checkin_date >= :checkout
+                    roombook.checkout_date <= :checkin OR
+                    roombook.checkin_date >= :checkout
                 )
             )
         )

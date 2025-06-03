@@ -1,28 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>Mes Réservations</title>
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="../public/css/header.css" />
+    <link rel="stylesheet" href="../public/css/footer.css" />
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            padding: 20px;
-        }
-        h1 {
-            color: #333;
-        }
-        .home-button {
-            display: inline-block;
-            margin-bottom: 20px;
-            padding: 8px 16px;
-            background-color: #007bff;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        h1 { color: #333; }
         .booking {
             background-color: #fff;
             border: 1px solid #ccc;
@@ -31,9 +16,7 @@
             margin-bottom: 20px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-        .booking p {
-            margin: 5px 0;
-        }
+        .booking p { margin: 5px 0; }
         .delete-button {
             margin-top: 10px;
             padding: 5px 10px;
@@ -43,48 +26,60 @@
             border-radius: 4px;
             cursor: pointer;
         }
-        .delete-button:hover {
-            background-color: #c82333;
+        .delete-button:hover { background-color: #c82333; }
+
+        .message {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
         }
+        .message.success { background-color: #d4edda; color: #155724; }
+        .message.error { background-color: #f8d7da; color: #721c24; }
     </style>
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
-<h1>Mes Réservations</h1>
 
-<?php if (!empty($bookings)): ?>
-    <?php foreach ($bookings as $booking): ?>
+<!-- HOTEL BOOKINGS -->
+<h2>Réservations Hôtel</h2>
+<?php if (!empty($hotelBookings)): ?>
+    <?php foreach ($hotelBookings as $booking): ?>
         <div class="booking">
-            <p><strong>Check-in :</strong> <?= htmlspecialchars($booking['checkin_date']) ?></p>
-            <p><strong>Check-out :</strong> <?= htmlspecialchars($booking['checkout_date']) ?></p>
-            <p><strong>Voyageurs :</strong> <?= htmlspecialchars($booking['guests']) ?></p>
-            <p><strong>Montant :</strong> <?= htmlspecialchars($booking['total_amount']) ?> €</p>
-            <p><strong>Chambres :</strong> <?= htmlspecialchars($booking['room_names']) ?></p>
+            <p><strong>Hôtel :</strong> <?= htmlspecialchars($booking['hotel_name']) ?></p>
+            <p><strong>Ville :</strong> <?= htmlspecialchars($booking['city_name']) ?></p>
+            <p><strong>Chambre :</strong> <?= htmlspecialchars($booking['room_name']) ?></p>
+            <p><strong>Nombre de nuits :</strong> <?= (int)$booking['nights'] ?></p>
+            <p><strong>Nombre de guests :</strong> <?= (int)$booking['guests'] ?></p>
+            <p><strong>Prix par nuit :</strong> <?= (int)$booking['room_price'] ?> €</p>
+            <p><strong>Prix total :</strong> <?= ((int)$booking['room_price'] * (int)$booking['nights']) ?> €</p>
             <form method="post" onsubmit="return confirm('Supprimer cette réservation ?');">
-                <input type="hidden" name="delete_booking_id" value="<?= $booking['booking_id'] ?>">
+                <input type="hidden" name="delete_booking_id" value="<?= (int)$booking['booking_id'] ?>">
                 <button type="submit" class="delete-button">Supprimer</button>
             </form>
         </div>
     <?php endforeach; ?>
 <?php else: ?>
-    <p>Aucune réservation hotel</p>
+    <p>Aucune réservation hôtel.</p>
 <?php endif; ?>
 
+
+<!-- FLIGHT BOOKINGS -->
+<h2>Réservations Vol</h2>
 <?php if (!empty($flightBookings)): ?>
-    <?php foreach ($flightBookings as $flight): ?>
+    <?php foreach ($flightBookings as $booking): ?>
         <div class="booking">
-            <p><strong>Compagnie :</strong> <?= htmlspecialchars($flight['flight_company']) ?></p>
-            <p><strong>De :</strong> <?= htmlspecialchars($flight['airport_depart']) ?></p>
-            <p><strong>À :</strong> <?= htmlspecialchars($flight['airport_arrive']) ?></p>
-            <p><strong>Départ :</strong> <?= htmlspecialchars($flight['local_depart_time']) ?></p>
-            <p><strong>Arrivée :</strong> <?= htmlspecialchars($flight['local_arrive_time']) ?></p>
-            <p><strong>Durée :</strong> <?= htmlspecialchars($flight['flight_duration']) ?></p>
-            <p><strong>Prix unitaire :</strong> <?= htmlspecialchars($flight['flight_price']) ?> €</p>
-            <p><strong>Passagers :</strong> <?= htmlspecialchars($flight['passengers']) ?></p>
+            <p><strong>Vol :</strong> <?= htmlspecialchars($booking['flight_number']) ?></p>
+            <p><strong>Compagnie :</strong> <?= htmlspecialchars($booking['flight_company_name']) ?></p>
+            <p><strong>Nombre de passagers :</strong> <?= (int)$booking['guests'] ?></p>
+            <!-- If you add passenger names list, show here -->
+            <form method="post" onsubmit="return confirm('Supprimer cette réservation ?');">
+                <input type="hidden" name="delete_booking_id" value="<?= (int)$booking['booking_id'] ?>">
+                <button type="submit" class="delete-button">Supprimer</button>
+            </form>
         </div>
     <?php endforeach; ?>
 <?php else: ?>
-    <p>Aucune réservation vol</p>
+    <p>Aucune réservation vol.</p>
 <?php endif; ?>
 
 

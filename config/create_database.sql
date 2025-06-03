@@ -35,7 +35,7 @@ CREATE TABLE city (
 
 
 CREATE TABLE flight_company (
-    flight_company_id INT AUTO_INCREMENT PRIMARY KEY
+    flight_company_id INT AUTO_INCREMENT PRIMARY KEY,
     flight_company_name VARCHAR(255) NOT NULL
 );
 
@@ -101,42 +101,48 @@ CREATE TABLE room (
    FOREIGN KEY (hotel_id) REFERENCES hotel(hotel_id)
 );
 
+drop table booking;
 CREATE TABLE booking (
     booking_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
-    checkin_date DATE NOT NULL,
-    checkout_date DATE NOT NULL,
-    guests INT NOT NULL,
-    total_night INT NOT NULL,
-    total_amount DECIMAL(10,2) NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id)
+    booking_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('confirmed', 'pending') DEFAULT 'confirmed'
 );
+
+--delete cascade is a big nono, but for now it is ok
+--Ajoute flightbooking table : info --> connecters à flight_id
 
 CREATE TABLE flightbook (
     flightbook_id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
     booking_id INT NOT NULL,
-    flight_company VARCHAR(255) NOT NULL,
-    flight_depart_time DATETIME NOT NULL,
-    flight_arrive_time DATETIME NOT NULL,
-    city_depart VARCHAR(255) NOT NULL,
-    city_arrive VARCHAR(255) NOT NULL,
-    airport_depart VARCHAR(255) NOT NULL,
-    airport_arrive VARCHAR(255) NOT NULL,
-    flight_price DECIMAL(10,2) NOT NULL,
-    passengers INT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (booking_id) REFERENCES booking(booking_id) ON DELETE CASCADE
+    flight_id INT NOT NULL,
+    aeroport_depart_id INT NOT NULL,
+    aeroport_arrive_id INT NOT NULL,
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id) ON DELETE CASCADE,
+    FOREIGN KEY (flight_id) REFERENCES flight(flight_id)
 );
 
-CREATE TABLE roombook(
+CREATE TABLE roombook (
     roombook_id INT AUTO_INCREMENT PRIMARY KEY,
-    room_id INT NOT NULL, 
-    booking_id INT NOT NULL, 
-    FOREIGN KEY (room_id) REFERENCES room(room_id),
-    FOREIGN KEY (booking_id) REFERENCES booking(booking_id)
+    booking_id INT NOT NULL,
+    room_id INT NOT NULL,
+    checkin_date DATE NOT NULL,
+    checkout_date DATE NOT NULL,
+    guests INT NOT NULL,
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id),
+    FOREIGN KEY (room_id) REFERENCES room(room_id)
 );
 
+CREATE TABLE booking_cart (
+    cart_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    room_id INT NOT NULL,
+    checkin_date DATE NOT NULL,
+    checkout_date DATE NOT NULL,
+    guests INT NOT NULL,
+    date_added DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (room_id) REFERENCES room(room_id)
+);
 
 CREATE TABLE activity_type (
     activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
