@@ -1329,5 +1329,11 @@ VALUES
 INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF3030', '2025-06-08 13:36:33', '2025-06-08 14:36:33', '149', '138', '1', '1', '200', '200', '147', '136');
 INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF3031', '2025-06-10 13:43:36', '2025-06-10 14:43:36', '138', '218', '1', '1', '200', '200', '136', '213');
 INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF3032', '2025-06-12 13:46:21', '2025-06-12 14:46:21', '218', '149', '1', '1', '200', '200', '213', '147');
-
 INSERT INTO `hotel` (`hotel_id`, `hotel_name`, `hotel_availability`, `hotel_type`, `hotel_capacity`, `hotel_rating`, `hotel_description`, `hotel_price`, `city_id`) VALUES (NULL, 'hotel rome 2', '1', 'Hôtels', '200', '2', 'deuxieme hotel de rome', '200', '213');
+INSERT INTO `theme` (`theme_id`, `theme_name`) VALUES (NULL, 'Sport');
+
+INSERT INTO `theme` (`theme_id`, `theme_name`) VALUES (NULL, 'Détente');
+
+INSERT INTO `theme` (`theme_id`, `theme_name`) VALUES (NULL, 'Culture');
+
+INSERT INTO `activity` (`activity_id`, `activity_name`, `city_id`, `description`, `capacity`, `start_time`, `end_time`, `is_reservable`, `price`, `theme_id`, `availability`) VALUES (NULL, 'Vélo', '213', 'Vélo a ROMe\r\n', '2', '15:57:08', '16:57:08', '1', '23', '1', '50');
