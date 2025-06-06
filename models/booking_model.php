@@ -58,7 +58,7 @@ function getActivityBookingUser($userId) {
     try{
         // A faire quand la base de données a été finaliser
         $sql = "
-            SELECT activity_booking.*, GROUP_CONCAT(theme.theme (idk what they call it help) SEPARATOR ', ') AS room_names
+            SELECT activity_booking.*, GROUP_CONCAT(theme.theme_name SEPARATOR ', ') AS room_names
                 ab.*,
                 a.activtity;
                 "
