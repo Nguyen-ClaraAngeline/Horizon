@@ -182,3 +182,13 @@ CREATE TABLE activity_theme (
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
     FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );
+
+CREATE TABLE activity_booking (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    activity_id INT NOT NULL,
+    participants INT NOT NULL,
+    amount INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id) ON DELETE CASCADE
+);

@@ -58,19 +58,23 @@ function getActivityBookingUser($userId) {
     try{
         // A faire quand la base de données a été finaliser
         $sql = "
-            SELECT activity_booking.*, GROUP_CONCAT(theme.theme_name SEPARATOR ', ') AS room_names
-                ab.*,
-                a.activtity;
-                "
-            $stmt = $db->prepare($sql);
+            SELECT ab.*, a.activity_name, a.start_time, a.end_time, a.price, c.city_name, GROUP_CONCAT(t.theme_name SEPARATOR ', ') AS themes
+            FROM activity_booking ab
+            JOIN activity a ON ab.activity_id = a.activity_id
+            JOIN city c ON a.city_id = c.city_id
+            LEFT JOIN activity_theme at ON a.activity_id = at.activity_id
+            LEFT JOIN theme t ON at.theme_id = t.theme_id
+            WHERE ab.user_id = ?
+            GROUP BY ab.id
+            ORDER BY ab.id DESC
+        ";
+        $stmt = $db->prepare($sql);
         $stmt->execute([$userId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {
-        die("Erreur lors de la récupération des réservations de vol : " . $e->getMessage());
+        die("Erreur lors de la récupération des réservations d'activité : " . $e->getMessage());
     }
 }
-
-
 
 function addBooking($userId, $checkin, $checkout, $guests, $nights, $amount, $roomIds, $roomQtys) {
     global $db;
@@ -109,18 +113,18 @@ function addFlightBooking($userId, $flightId, $guests, $flight_price) {
     }
 }
 
-function addActivityBooking($userId, $activtityIds, $participants, $total){
+function addActivityBooking($userId, $activityId, $participants, $amount) {
     global $db;
-    try{
-        $totalAmount = $participants * $amount
+    try {
+        $totalAmount = $participants * $amount;
 
         $stmt = $db->prepare("INSERT INTO activity_booking (user_id, activity_id, participants, amount)
                               VALUES (?, ?, ?, ?)");
-        $stmt->execute([$userId, $activityIds, $participants, $totalAmount]);
+        $stmt->execute([$userId, $activityId, $participants, $totalAmount]);
 
-        return $db->lastInserted();
+        return $db->lastInsertId();
     } catch (PDOException $e) {
-        die("Erreur lors de la réservation du vol : " . $e->getMessage());
+        die("Erreur lors de la réservation d'activité : " . $e->getMessage());
     }
 }
 
@@ -152,14 +156,14 @@ function deleteFlightBooking($flight_bookingId, $userId) {
     }
 }
 
-function deleteFlightBooking($flight_bookingId, $userId) {
+function deleteActivityBooking($activity_bookingId, $userId) {
     global $db;
     try {
-        $stmt = $db->prepare("DELETE FROM activtiy_booking WHERE id = ? AND user_id = ?");
+        $stmt = $db->prepare("DELETE FROM activity_booking WHERE id = ? AND user_id = ?");
         $stmt->execute([$activity_bookingId, $userId]);
 
         return true;
     } catch (PDOException $e) {
-        die("Erreur lors de la suppression du vol : " . $e->getMessage());
+        die("Erreur lors de la suppression d'activité : " . $e->getMessage());
     }
 }

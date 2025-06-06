@@ -53,14 +53,14 @@ if (isset($_POST['submit_flight'])) {
     exit;
 }
 
-if(isset($_POST['submit_activity'])) {
+if (isset($_POST['submit_activity'])) {
     $activityIds = $_POST['activity_id'];
     $activityPrices = $_POST['activtivity_price'];
     $participants = $_POST['participants'];
     
-    foreach ($activityIds as $index => $flightId){
-        $total = $activityPrices[$index];
-        addActivityBooking($userId, $activityIds, $participants, $total)
+    foreach ($activityIds as $index => $activityId) {
+        $price = $activityPrices[$index];
+        addActivityBooking($userId, $activityId, $participants, $price);
     }
     header('Location: ../controllers/booking_controller.php');
     exit;
@@ -69,6 +69,6 @@ if(isset($_POST['submit_activity'])) {
 // Load bookings for display
 $bookings = getBookingsByUser($userId);
 $flightBookings = getFlightBookingByUser($userId);
-
+$activityBookings = getActivityBookingUser($userId);
 
 require_once __DIR__ . '/../views/booking_view.php';
