@@ -53,6 +53,23 @@ function getFlightBookingByUser($userId) {
 }
 
 
+function getActivityBookingUser($userId) {
+    global $db;
+    try{
+        // A faire quand la base de données a été finaliser
+        $sql = "
+            SELECT activity_booking.*, GROUP_CONCAT(theme.theme (idk what they call it help) SEPARATOR ', ') AS room_names
+                ab.*,
+                a.activtity;
+                "
+            $stmt = $db->prepare($sql);
+        $stmt->execute([$userId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        die("Erreur lors de la récupération des réservations de vol : " . $e->getMessage());
+    }
+}
+
 
 
 function addBooking($userId, $checkin, $checkout, $guests, $nights, $amount, $roomIds, $roomQtys) {
@@ -92,6 +109,21 @@ function addFlightBooking($userId, $flightId, $guests, $flight_price) {
     }
 }
 
+function addActivityBooking($userId, $activtityIds, $participants, $total){
+    global $db;
+    try{
+        $totalAmount = $participants * $amount
+
+        $stmt = $db->prepare("INSERT INTO activity_booking (user_id, activity_id, participants, amount)
+                              VALUES (?, ?, ?, ?)");
+        $stmt->execute([$userId, $activityIds, $participants, $totalAmount]);
+
+        return $db->lastInserted();
+    } catch (PDOException $e) {
+        die("Erreur lors de la réservation du vol : " . $e->getMessage());
+    }
+}
+
 
 function deleteBooking($bookingId, $userId) {
     global $db;
@@ -113,6 +145,18 @@ function deleteFlightBooking($flight_bookingId, $userId) {
     try {
         $stmt = $db->prepare("DELETE FROM flight_booking WHERE id = ? AND user_id = ?");
         $stmt->execute([$flight_bookingId, $userId]);
+
+        return true;
+    } catch (PDOException $e) {
+        die("Erreur lors de la suppression du vol : " . $e->getMessage());
+    }
+}
+
+function deleteFlightBooking($flight_bookingId, $userId) {
+    global $db;
+    try {
+        $stmt = $db->prepare("DELETE FROM activtiy_booking WHERE id = ? AND user_id = ?");
+        $stmt->execute([$activity_bookingId, $userId]);
 
         return true;
     } catch (PDOException $e) {

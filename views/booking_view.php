@@ -95,6 +95,28 @@
     <p>Aucune réservation de vol pour le moment.</p>
 <?php endif; ?>
 
+<?php if (!empty($flightBookings)): ?>
+    <h2>Réservations de Activité</h2>
+    <?php foreach ($flightBookings as $flight): ?>
+        <div class="booking">
+            <p><strong>Name:</strong> <?= htmlspecialchars($flight['name']) ?></p>
+            <p><strong>City :</strong> <?= htmlspecialchars($flight['city']) ?></p>
+            <p><strong>Date de départ :</strong> <?= htmlspecialchars($flight['start_time']) ?></p>
+            <p><strong>Date d'arrivée :</strong> <?= htmlspecialchars($flight['end_time']) ?></p>
+            <p><strong>participants :</strong> <?= htmlspecialchars($flight['participants']) ?></p>
+            <p><strong>Prix :</strong> <?= htmlspecialchars($flight['amount']) ?> €</p>
+            <p><strong>Themes :</strong> <?= htmlspecialchars($flight['themes']) ?></p>
+
+            <form method="post" onsubmit="return confirm('Supprimer cette réservation de vol ?');">
+                <input type="hidden" name="delete_flight_booking_id" value="<?= $flight['id'] ?>">
+                <button type="submit" class="delete-button">Supprimer</button>
+            </form>
+        </div>
+    <?php endforeach; ?>
+<?php else: ?>
+    <p>Aucune réservation de vol pour le moment.</p>
+<?php endif; ?>
+
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

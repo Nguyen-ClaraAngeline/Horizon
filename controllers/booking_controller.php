@@ -53,6 +53,19 @@ if (isset($_POST['submit_flight'])) {
     exit;
 }
 
+if(isset($_POST['submit_activity'])) {
+    $activityIds = $_POST['activity_id'];
+    $activityPrices = $_POST['activtivity_price'];
+    $participants = $_POST['participants'];
+    
+    foreach ($activityIds as $index => $flightId){
+        $total = $activityPrices[$index];
+        addActivityBooking($userId, $activityIds, $participants, $total)
+    }
+    header('Location: ../controllers/booking_controller.php');
+    exit;
+}
+
 // Load bookings for display
 $bookings = getBookingsByUser($userId);
 $flightBookings = getFlightBookingByUser($userId);
