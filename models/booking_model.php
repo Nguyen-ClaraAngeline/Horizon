@@ -76,6 +76,29 @@ function getActivityBookingUser($userId) {
     }
 }
 
+function getCircuitBookingUser($userId) {
+    global $db;
+    try {
+        $sql = "SELECT cb.*, 
+                       f.flight_number, 
+                       hb.checkin_date, hb.checkout_date,
+                       ab.activity_id, a.activity_name
+                FROM circuit_booking cb
+                JOIN flight f ON cb.flight_id = f.flight_id
+                JOIN hotel_booking hb ON cb.hotel_booking_id = hb.booking_id
+                JOIN activity_booking ab ON cb.activity_booking_id = ab.id
+                JOIN activity a ON ab.activity_id = a.activity_id
+                WHERE cb.user_id = ?
+                ORDER BY cb.id DESC";
+        $stmt = $db->prepare($sql);
+        $stmt->execute([$userId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        die("Erreur lors de la récupération des circuits : " . $e->getMessage());
+    }
+}
+
+
 function addBooking($userId, $checkin, $checkout, $guests, $nights, $amount, $roomIds, $roomQtys) {
     global $db;
     try {
@@ -125,6 +148,19 @@ function addActivityBooking($userId, $activityId, $participants, $amount) {
         return $db->lastInsertId();
     } catch (PDOException $e) {
         die("Erreur lors de la réservation d'activité : " . $e->getMessage());
+    }
+}
+
+function addCircuitBooking($userId, $flightId, $hotelBookingId, $activityBookingId, $people, $totalPrice) {
+    global $db;
+    try {
+        $stmt = $db->prepare("INSERT INTO circuit_booking (user_id, flight_id, hotel_booking_id, activity_booking_id, people, total_price)
+                              VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$userId, $flightId, $hotelBookingId, $activityBookingId, $people, $totalPrice]);
+
+        return $db->lastInsertId();
+    } catch (PDOException $e) {
+        die("Erreur lors de la réservation du circuit : " . $e->getMessage());
     }
 }
 

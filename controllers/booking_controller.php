@@ -66,9 +66,42 @@ if (isset($_POST['submit_activity'])) {
     exit;
 }
 
+if (isset($_POST['submit_circuit'])) {
+    // 0. Récupérer les données du formulaire
+    $flightId = $_POST['flight_id'];
+    $activityId = $_POST['activity_id'];
+    $checkin = $_POST['checkin_date'];
+    $checkout = $_POST['checkout_date'];
+    $guests = $_POST['guests'];
+    $roomIds = $_POST['room_id'];         // tableau
+    $roomQtys = $_POST['room_qty'];       // tableau
+    $people = $_POST['people'];           // nombre de personnes pour le vol et l’activité
+    $flight_price = $_POST['flight_price'];
+    $activity_price = $_POST['activity_price'];
+    $hotel_amount = $_POST['hotel_amount'];
+    $nights = $_POST['nights'];
+
+    // 1. Réserver hôtel (booking)
+    $hotelBookingId = addBooking($userId, $checkin, $checkout, $guests, $nights, $hotel_amount, $roomIds, $roomQtys);
+
+    // 2. Réserver activité (activitybook)
+    $activityBookingId = addActivityBooking($userId, $activityId, $people, $activity_price);
+
+    // 3. Calculer le prix total du circuit
+    $totalPrice = ($people * $flight_price) + ($people * $activity_price) + $hotel_amount;
+
+    // 4. Ajouter la réservation de circuit (circuitbook)
+    addCircuitBooking($userId, $flightId, $hotelBookingId, $activityBookingId, $people, $totalPrice);
+
+    // 5. Rediriger vers la page des réservations
+    header('Location: ../controllers/booking_controller.php');
+    exit;
+}
+
 // Load bookings for display
 $bookings = getBookingsByUser($userId);
 $flightBookings = getFlightBookingByUser($userId);
 $activityBookings = getActivityBookingUser($userId);
+$circuitbookings = getCircuitbookingUser($userId);
 
 require_once __DIR__ . '/../views/booking_view.php';

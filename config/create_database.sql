@@ -192,3 +192,18 @@ CREATE TABLE activity_booking (
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id) ON DELETE CASCADE
 );
+
+CREATE TABLE circuit_booking (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    flight_id INT NOT NULL,
+    hotel_booking_id INT NOT NULL,
+    activity_booking_id INT NOT NULL,
+    people INT NOT NULL,
+    total_price DECIMAL(10, 2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (flight_id) REFERENCES flight(flight_id),
+    FOREIGN KEY (hotel_booking_id) REFERENCES hotel_booking(booking_id),
+    FOREIGN KEY (activity_booking_id) REFERENCES activity_booking(id)
+);

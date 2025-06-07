@@ -117,6 +117,21 @@
     <p>Aucune réservation de vol pour le moment.</p>
 <?php endif; ?>
 
+<?php if (!empty($circuitbookings)): ?>
+    <h2>Réservations de Circuit</h2>
+    <?php foreach ($circuitbookings as $circuit): ?>
+        <div class="circuit-card">
+            <p><strong>Vol :</strong> <?= htmlspecialchars($circuit['flight_number']) ?></p>
+            <p><strong>Hôtel :</strong> du <?= $circuit['checkin_date'] ?> au <?= $circuit['checkout_date'] ?></p>
+            <p><strong>Activité :</strong> <?= htmlspecialchars($circuit['activity_name']) ?></p>
+            <p><strong>Personnes :</strong> <?= $circuit['people'] ?></p>
+            <p><strong>Prix total :</strong> <?= $circuit['total_price'] ?> €</p>
+        </div>
+    <?php endforeach; ?>
+<?php else: ?>
+    <p>Aucune réservation de circuit pour le moment.</p>
+<?php endif; ?>
+
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>
