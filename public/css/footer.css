@@ -22,3 +22,17 @@ footer > section > a {
   margin-bottom: 10px;
 }
 
+@media (max-width: 768px) {
+  footer {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 20px 16px;
+    box-sizing: border-box;
+  }
+
+  footer > section {
+    flex: 1 1 140px;
+  }
+}
+
